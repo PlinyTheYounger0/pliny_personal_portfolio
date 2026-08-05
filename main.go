@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
+	"path/filepath"
 	"time"
 
 	"github.com/PlinyTheYounger0/pliny_personal_portfolio/cmd/handlers"
@@ -36,7 +37,9 @@ func main() {
 
 	mux := http.NewServeMux()
 
-	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.Dir(filepathRoot))))
+	staticFilePath := filepath.Join(filepathRoot, "/static/")
+
+	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.Dir(staticFilePath))))
 	mux.HandleFunc("GET /", cfg.Index)
 
 	srv := &http.Server{
