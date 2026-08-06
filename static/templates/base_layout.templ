@@ -9,8 +9,33 @@ templ Layout(title string) {
       <script src="/static/htmx.min.js"></script>
       <link rel="stylesheet" href="/static/css/output.css">
     </head>
-    <body>
-      { children... }
+    <body class="bg-gray-600">
+      @Nav()
+      <div id="page-body">
+        { children... }
+      </div>
     </body>
    </html>
 }
+
+templ Nav() {
+  <nav class="flex-wrap justify-evenly">
+    <button
+      class="text-white"
+      hx-get="/partials/index"
+      hx-target="#page-body"
+      hx-push-url="/"
+    >
+      Home
+    </button>
+    <button
+      class="text-white"
+      hx-get="/partials/about"
+      hx-target="#page-body"
+      hx-push-url="/about"
+    >
+      About
+    </button>
+  </nav>
+}
+
