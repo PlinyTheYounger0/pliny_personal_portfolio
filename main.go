@@ -41,6 +41,11 @@ func main() {
 
 	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.Dir(staticFilePath))))
 	mux.HandleFunc("GET /", cfg.Index)
+	mux.HandleFunc("GET /partials/index", cfg.IndexPartial)
+
+	mux.HandleFunc("GET /about", cfg.About)
+	mux.HandleFunc("GET /partials/about", cfg.AboutPartial)
+
 
 	srv := &http.Server{
 		Addr:    ":" + port,

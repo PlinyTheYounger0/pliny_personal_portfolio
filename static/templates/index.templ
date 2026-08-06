@@ -2,23 +2,14 @@ package templates
 
 templ Index(title string) {
   @Layout(title) {
-    <span class="">
-      <h1 class="text-center">
-        Welcome home!
-      </h1>
-      <div class="flex justify-evenly">
-        <a href="/" class="">Home</a>
-        <a hx-get="/about_me" hx-swap="#page-body" hx-push-url="true">About Me</a>
-        <a hx-get="/about_this_webpage" hx-target="#page-body" hx-push-url="true">About This Webpage</a>
-        <a hx-get="/projects" hx-target="#page-body" hx-push-url="true">Projects</a>
-        <a hx-get="/certifications" hx-target="#page-body" hx-push-url="true">Certifications</a>
-        <a hx-get="/contact" hx-target="#page-body" hx-push-url="true">Contact</a>
-      </div>
-    </span>
+    @IndexContent()
+  }
+}
 
+templ IndexContent() {
     <p class="text-center">
       This is Preston Koester's Portfolio
     </p>
-
-  }
 }
+
+
