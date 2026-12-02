@@ -1,7 +1,0 @@
-{
-  "dependencies": {
-    "@tailwindcss/cli": "^4.3.3",
-    "css": "^3.0.0",
-    "tailwind": "^4.0.0"
-  }
-}
