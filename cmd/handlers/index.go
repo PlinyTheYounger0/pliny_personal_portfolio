@@ -8,7 +8,7 @@ import (
 
 func (cfg *ApiConfig) Index(w http.ResponseWriter, r *http.Request) {
 
-	cfg.Logger.InfoContext(r.Context(), "Served: "+r.URL.Path)
+	cfg.Logger.InfoContext(r.Context(), "Served", "path", r.URL.Path)
 	component := templates.Index("Home Page")
 
 	err := component.Render(r.Context(), w)
