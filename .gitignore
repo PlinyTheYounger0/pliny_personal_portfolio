@@ -31,5 +31,11 @@ go.work.sum
 # .idea/
 # .vscode/
 
-#Air tmp directory
+# Air tmp directory
 tmp/
+
+# Built Binary
+pliny_personal_portfolio
+
+# Templ Text files
+*_templ.txt

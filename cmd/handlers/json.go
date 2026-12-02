@@ -7,7 +7,7 @@ import (
 
 func (cfg *ApiConfig) respondWithError(w http.ResponseWriter, code int, msg string, err error) {
 	type errorResp struct {
-		Error string `json:"error"`
+		Error  string `json:"error"`
 		Detail string `json:"detail,omitempty"`
 	}
 

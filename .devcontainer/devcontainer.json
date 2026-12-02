@@ -1,0 +1,60 @@
+{
+    "name": "pliny-portfolio-dev",
+    "build": {
+        "dockerfile": "Containerfile",
+        "context": ".."
+    },
+    "remoteUser": "vscode",
+    "updateRemoteUserUID": false,
+
+    "runArgs": [
+        "--userns=keep-id",
+        "--security-opt=label=disable"],
+
+    "containerEnv": {"HOME": "/home/vscode"},
+
+    "waitFor": "postCreateCommand",
+    "postCreateCommand": "go mod download",
+
+    "forwardPorts": [8080, 8090],
+    "portsAttributes": {
+        "8080": {
+            "label": "Portfolio Web Server",
+            "onAutoForward": "silent"
+        }
+        ,
+        "8090": {
+            "label": "Air live-reload proxy",
+            "onAutoForward": "openBrowser"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "golang.go",
+                "nemesis.vscode-htmx",
+                "bradlc.vscode-tailwindcss",
+                "a-h.templ",
+                "Anthropic.claude-code",
+                "ms-azuretools.vscode-containers",
+                "github.vscode-github-actions",
+                "mvllow.rose-pine",
+                "vscodevim.vim",
+                "usernamehw.errorlens"
+            ],
+            "settings": {
+                "workbench.colorTheme": "Rosé Pine",
+                "claudeCode.preferredLocation": "panel",
+                "claudeCode.hideOnboarding": true,
+                "task.allowAutomaticTasks": "on",
+                "tailwindCSS.includeLanguages": { "templ": "html" },
+                "tailwindCSS.experimental.configFile": "static/css/input.css",
+                "emmet.includeLanguages": { "templ": "html" },
+                "[templ]": {
+                    "editor.defaultFormatter": "a-h.templ",
+                    "editor.formatOnSave": true
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,43 @@
+FROM registry.fedoraproject.org/fedora:45
+
+# Variables
+ARG TAILWIND_VERSION=v4.3.5
+ARG USERNAME=vscode
+ARG USER_UID=1000
+ARG USER_GID=1000
+
+# Base Tool Install
+RUN dnf upgrade -y \
+    && dnf -y install \
+        git \
+        curl \
+        tar \
+        gzip \
+        sudo \
+        which \
+        procps-ng \
+        findutils \
+        shadow-utils \
+        ca-certificates \
+        golang \
+        make \
+        tmux \
+    && dnf clean all
+
+RUN curl -fsSL -o /usr/local/bin/tailwindcss \
+    "https://github.com/tailwindlabs/tailwindcss/releases/download/${TAILWIND_VERSION}/tailwindcss-linux-x64" \
+    && chmod +x /usr/local/bin/tailwindcss
+
+# Non-root user with passwordless sudo
+RUN groupadd --gid ${USER_GID} ${USERNAME} \
+    && useradd --uid ${USER_UID} --gid ${USER_GID} -m -s /bin/bash ${USERNAME} \
+    && echo "${USERNAME} ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/${USERNAME} \
+    && chmod 0440 /etc/sudoers.d/${USERNAME}
+
+USER ${USERNAME}
+WORKDIR /tmp/tools
+COPY --chown=${USERNAME} go.mod go.sum ./
+RUN go install tool && go install golang.org/x/tools/gopls@latest
+WORKDIR /
+ENV GOPATH=/home/vscode/go
+ENV PATH="${PATH}:/home/vscode/go/bin"
