@@ -3,6 +3,8 @@ This is the website I have built to use to display my personal projects.
 
 ## Dev Setup
 
+There is a devcontainer built in for VS Code Users. If you want it built on your own machine, follow the instructions below.
+
 ### Install Go
 
 1. Download Go From the Official Website
