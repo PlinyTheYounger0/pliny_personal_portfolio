@@ -10,7 +10,7 @@ This is the website I have built to use to display my personal projects.
 cd ~/Downloads/
 curl -fsSL https://go.dev/dl/go1.26.5.linux-amd64.tar.gz
 ```
-If you need a more updated version naviage to [Go Downlad Page](https://go.dev/dl/) and downlad the Linux Package
+If you need a more updated version naviage to [Go Download Page](https://go.dev/dl/) and downlad the Linux Package
 
 2. Unzip the Downloaded Tarball
 ```bash
@@ -37,31 +37,6 @@ go version
 ```
 Ensure that the correct version is displayed
 
-### Install TailwindCSS via NPM 
-
-1. Ensure NPM is Updated
-```bash
-node -v
-```
-If the version is <20 then you need to update it using the following steps:
-```bash
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
-sudo apt install -y nodejs
-node -v
-```
-
-2. Install TailwindCSS
-```bash
-cd ~/pliny_personal_portfolio/
-npm install tailwindcss @tailwindcss/cli
-```
-
-3. Test TailwindCSS
-```bash
-npx @tailwindcss/cli -i ./static/css/input.css -o ./static/css/output.css
-```
-If it builds then TailwindCSS will work with the MakeFile
-
 ### Install Air via Go
 
 1. Navigate to the Air Github Repo
@@ -79,3 +54,17 @@ Go to the [Templ Installation Page](https:/templ.guide/quick-start/installation)
 2. Follow the Instructions on the Page
 Be sure to install it as a tool becuase the MakeFile script activates it as a tool
 If you decide to install it on your system just remove the "go tool" portion in dev_tmux.sh
+
+### Install TailwindCSS
+
+1. Download the Standalone CLI from the [latest release](https://github.com/tailwindlabs/tailwindcss/releases/tag/v4.3.5) and make it executable
+```bash
+# Replace tailwindcss-linux-x64 with the verison you need.
+sudo curl -fsSL -o /usr/local/bin/tailwindcss https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-linux-x64
+chmod +x tailwindcss-linux-x64
+```
+
+2. Test the installation
+```bash
+./static/tailwindcss --version
+```

@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
+	"path/filepath"
 	"time"
 
 	"github.com/PlinyTheYounger0/pliny_personal_portfolio/cmd/handlers"
@@ -20,8 +21,8 @@ func main() {
 
 	port := os.Getenv("PORT")
 	if port == "" {
-		port = "42069"
-		logger.Warn("Port not set. Resorting to default: 42069")
+		port = "8080"
+		logger.Warn("Port not set. Resorting to default: 8080")
 	}
 
 	filepathRoot := os.Getenv("FILEPATHROOT")
@@ -36,12 +37,12 @@ func main() {
 
 	mux := http.NewServeMux()
 
-	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.Dir(filepathRoot))))
+	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.Dir(filepath.Join(filepathRoot, "static")))))
 	mux.HandleFunc("GET /", cfg.Index)
 
 	srv := &http.Server{
-		Addr:    ":" + port,
-		Handler: mux,
+		Addr:              ":" + port,
+		Handler:           mux,
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 
